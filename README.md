@@ -13,6 +13,25 @@ a free online converter.
 
 ---
 
+## Download (no Xcode, no build)
+
+**[⬇ HEIC转JPG-v1.0.zip](https://github.com/Jax-97/heic2jpg-mac/releases/latest)** — 1.3 MB, prebuilt `.app` inside.
+
+1. Unzip → drag `HEIC转JPG.app` into `/Applications`
+2. **First launch only**: right-click the app → **Open** → **Open**
+
+Step 2 exists because the app is ad-hoc signed, not notarized (notarization needs a paid
+Apple Developer account). If right-click → Open complains, run once in Terminal:
+
+```bash
+xattr -cr "/Applications/HEIC转JPG.app"
+```
+
+After that it launches normally forever. Building from source is only needed if you want
+to modify the code — see [Install](#install).
+
+---
+
 ## Why
 
 macOS still can't convert HEIC from the Finder context menu on every version, and every
@@ -106,6 +125,12 @@ EXIF orientation and metadata intact.
 一个 1.4 MB 的原生 macOS 小程序，把 HEIC 照片**完全离线**转成 JPG。
 
 **为什么不用在线转换网站**：身份证、护照、合同、体检报告这类东西，最不该拖进一个免费在线转换器。这个 App 里没有任何联网代码。
+
+**下载即用（不用装 Xcode）**：到 [Releases](https://github.com/Jax-97/heic2jpg-mac/releases/latest) 下载 `HEIC转JPG-v1.0.zip` → 解压 → 把 App 拖进「应用程序」→ **第一次右键点它 → 打开**。之后就能正常双击。
+
+之所以要「右键打开」一次，是因为它只做了 ad-hoc 签名、没做苹果公证（公证要每年 99 美元的开发者账号）。如果不放心，也可以在终端跑一次 `xattr -cr "/Applications/HEIC转JPG.app"`。
+
+只有想改代码，才需要装 Xcode 命令行工具从源码编译。
 
 三种用法：
 
